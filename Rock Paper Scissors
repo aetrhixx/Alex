@@ -1,0 +1,43 @@
+import random
+wins = 0 
+loses = 0
+def check_winner(a, b):
+  global wins, loses
+  if a == (b + 1):
+    print(f"\n\nYour choice: {translate(answer)}\nOpponent choice: {translate(opponent)}\n You win!")
+    wins+=1
+  elif b == (a + 1):
+    print(f"\n\nYour choice: {translate(answer)}\nOpponent choice: {translate(opponent)}\nYou loose!")
+    loses+=1
+  elif b > a:
+    print(f"\n\nYour choice: {translate(answer)}\nOpponent choice: {translate(opponent)}\nYou win!")
+    wins+=1
+  elif a > b:
+    print(f"\n\nYour choice: {translate(answer)}\nOpponent choice: {translate(opponent)}\nYou loose!")
+    loses+=1
+  else:
+    print(f"\n\nYour choice: {translate(answer)}\nOpponent choice: {translate(opponent)}\nTie!")
+  
+
+def translate(a):
+  return lst[a-1]
+
+
+lst = ['Rock!', 'Paper!', 'Scissors!']
+
+
+
+while wins <3 and loses <3:
+  print('Choose one:\nRock -- 1\nPaper -- 2\nScissors -- 3')
+  answer = input('Number: ')
+  if not answer.isdigit():
+    print('Only 1, 2 or 3!\n\n')
+    continue
+  else:
+    answer = int(answer)
+  if (answer > 3) or (answer < 1):
+    print('Only 1, 2 or 3!\n\n')
+    continue
+  opponent = random.randint(1, 3)
+  check_winner(answer, opponent)
+  print(f"You:    Opponent:\n {wins}         {loses}\n\n")
